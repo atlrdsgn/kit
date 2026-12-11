@@ -32,7 +32,7 @@ export const Container: React.FC<ContainerProps> = ({
   return (
     <div
       {...rest}
-      className={clsx(className, container({ width, align, border, flush }))}>
+      className={clsx(container({ width, align, border, flush }), className)}>
       {children}
     </div>
   );

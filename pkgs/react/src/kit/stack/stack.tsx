@@ -33,18 +33,23 @@ export const directionToFlexDirection = (
 
 export const wrapToFlexWrap = (
   wrap: OptionalResponsiveObject<true | false> | undefined,
-) =>
-  wrap
-    ? typeof wrap === 'boolean'
-      ? wrapToFlexWrapLookup[1]
-      : mapResponsiveValue(
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          wrap as any,
-          // Hack to convert boolean to number since Sprinkles does not support
-          // boolean responsive keys
-          (value) => wrapToFlexWrapLookup[+value as Wrap],
-        )
+) => {
+  // `false` is a real value (nowrap). It must not fall through as "unset",
+  // or a stack would inherit `wrap` from an ancestor.
+  if (typeof wrap === 'boolean') {
+    return wrapToFlexWrapLookup[wrap ? 1 : 0];
+  }
+
+  return wrap
+    ? mapResponsiveValue(
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        wrap as any,
+        // Hack to convert boolean to number since Sprinkles does not support
+        // boolean responsive keys
+        (value) => wrapToFlexWrapLookup[+value as Wrap],
+      )
     : undefined;
+};
 
 /** ------------------------------------------- */
 

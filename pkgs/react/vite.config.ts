@@ -82,7 +82,13 @@ export default defineConfig({
         noEmit: false,
       },
       include: ['src'],
-      exclude: ['node_modules', 'dist'],
+      exclude: [
+        'node_modules',
+        'dist',
+        'src/test',
+        '**/*.test.ts',
+        '**/*.test.tsx',
+      ],
     }),
     vanillaExtractPlugin({
       // options are `debug` and `short`

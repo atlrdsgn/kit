@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx';
 import * as SLOT from '@radix-ui/react-slot';
 import { type DivProps } from '../../rect';
 
@@ -12,15 +13,13 @@ export type SlotProps = React.ComponentProps<typeof SLOT.Root> &
 export const Slot = React.forwardRef<
   React.ElementRef<typeof SLOT.Root>,
   SlotProps
->(({ children, ...rest }, forwardedRef) => (
-  <>
-    <SLOT.Root
-      {...rest}
-      ref={forwardedRef}
-      className='atlr_slot'>
-      {children}
-    </SLOT.Root>
-  </>
+>(({ children, className, ...rest }, forwardedRef) => (
+  <SLOT.Root
+    {...rest}
+    ref={forwardedRef}
+    className={clsx('atlr_slot', className)}>
+    {children}
+  </SLOT.Root>
 ));
 
 Slot.displayName = 'Slot';

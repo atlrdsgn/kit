@@ -36,7 +36,7 @@ export const Banner: React.FC<BannerProps> = ({
   return (
     <div
       {...rest}
-      className={clsx(className, css.banner({ size, variant, border }))}>
+      className={clsx(css.banner({ size, variant, border }), className)}>
       {children}
     </div>
   );

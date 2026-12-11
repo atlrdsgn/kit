@@ -26,7 +26,7 @@ export const Section: React.FC<SectionProps> = ({
   return (
     <div
       {...rest}
-      className={clsx(className, section({ size }))}>
+      className={clsx(section({ size }), className)}>
       {children}
     </div>
   );

@@ -80,7 +80,7 @@ const SwitchRootComponent: React.FC<SwitchProps> = ({
     <SWI.Root
       {...rest}
       asChild={asChild}
-      className={clsx(className, switchRoot({ size }))}
+      className={clsx(switchRoot({ size }), className)}
       defaultChecked={defaultChecked}
       checked={checked}
       onCheckedChange={onCheckedChange}
@@ -111,7 +111,7 @@ const SwitchToggleComponent = forwardRef<
       {...rest}
       ref={ref}
       asChild={asChild}
-      className={clsx(className, switchToggle({ size }))}
+      className={clsx(switchToggle({ size }), className)}
     />
   );
 });

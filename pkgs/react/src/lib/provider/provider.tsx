@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { type KitMode, KitContext } from './context';
 import type { ThemeColour } from '../theme';
 import { kitColour, darkKitColour } from '../colour';
@@ -13,6 +13,20 @@ interface ProviderProps {
 export type KitProviderProps = ProviderProps &
   React.HTMLAttributes<HTMLDivElement>;
 
+export type ResolvedKitTheme = 'light' | 'dark';
+
+/**
+ * `system` follows the OS preference. `light` and `dark` are explicit.
+ * The selected mode is kept as-is so callers can tell a chosen system
+ * theme apart from a resolved light or dark theme.
+ */
+export function resolveKitTheme(
+  mode: KitMode,
+  systemTheme: ResolvedKitTheme,
+): ResolvedKitTheme {
+  return mode === 'system' ? systemTheme : mode;
+}
+
 export const KitProvider: React.FC<KitProviderProps> = ({
   children,
   // Sets the default theme to 'system'
@@ -20,51 +34,37 @@ export const KitProvider: React.FC<KitProviderProps> = ({
   background = 'carbon2',
 }: React.PropsWithChildren<KitProviderProps>) => {
   const [kitTheme, setTheme] = useState<KitMode>(defaultTheme);
+  const [systemTheme, setSystemTheme] = useState<ResolvedKitTheme>('light');
 
   useEffect(() => {
-    const systemPref = window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
-    if (kitTheme === 'system') {
-      setTheme(systemPref);
-    }
-  }, [kitTheme]);
-
-  useEffect(() => {
-    const systemPrefMediaQuery = window.matchMedia(
-      '(prefers-color-scheme: dark)',
-    );
-    const systemPreferenceListener = (event: { matches: boolean }) => {
-      if (kitTheme === 'system') setTheme(event.matches ? 'dark' : 'light');
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      setSystemTheme(media.matches ? 'dark' : 'light');
     };
-
-    systemPrefMediaQuery.addEventListener('change', systemPreferenceListener);
-
-    // Clean-up function
+    apply();
+    media.addEventListener('change', apply);
     return () => {
-      systemPrefMediaQuery.removeEventListener(
-        'change',
-        systemPreferenceListener,
-      );
+      media.removeEventListener('change', apply);
     };
-  }, [kitTheme]);
+  }, []);
 
-  const toggleTheme = () => {
-    setTheme((prevTheme) => {
-      if (prevTheme === 'light') return 'dark';
-      if (prevTheme === 'dark') return 'system';
-      return 'light';
-    });
-  };
+  const resolvedTheme = resolveKitTheme(kitTheme, systemTheme);
 
-  const Mode = kitTheme === 'light' ? themes.light : themes.dark;
+  const toggleTheme = useCallback((mode: KitMode) => {
+    setTheme(mode);
+  }, []);
+
   const appColor =
-    kitTheme === 'light' ? kitColour[background] : darkKitColour[background];
+    resolvedTheme === 'light'
+      ? kitColour[background]
+      : darkKitColour[background];
 
   return (
     <KitContext.Provider value={{ theme: kitTheme, toggleTheme }}>
       <div
-        className={`${themes.base} ${Mode}`}
+        data-theme={resolvedTheme}
+        data-kit-mode={kitTheme}
+        className={`${themes.base} ${themes[resolvedTheme]}`}
         style={{ backgroundColor: appColor }}>
         {children}
       </div>

@@ -83,13 +83,12 @@ const CardHeader = React.forwardRef<HTMLHeadingElement, CardHeaderProps>(
       // Add mappings for other levels as needed
     };
 
-    const Component = componentMap[level]; // Retrieve the corresponding HTML element
+    const Component = componentMap[level];
 
     return (
       <Component
         ref={ref}
         className={stx}
-        level={level}
         {...rest}>
         {children}
       </Component>

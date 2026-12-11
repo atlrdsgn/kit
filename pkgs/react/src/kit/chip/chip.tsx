@@ -17,7 +17,7 @@ export const Chip: React.FC<ChipProps> = ({
 }) => (
   <span
     {...rest}
-    className={clsx(className, chip({ size, shape, variant, removeShadow }))}>
+    className={clsx(chip({ size, shape, variant, removeShadow }), className)}>
     {children}
   </span>
 );
