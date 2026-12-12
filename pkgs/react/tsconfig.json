@@ -1,7 +1,15 @@
 {
   "extends": "@atlrdsgn/tsconfig/kit.json",
   "include": ["src", "."],
-  "exclude": ["node_modules", "dist", "prod.package", "build"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "prod.package",
+    "build",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "src/test"
+  ],
   "compilerOptions": {
     "baseUrl": "./",
     "jsx": "react-jsx",

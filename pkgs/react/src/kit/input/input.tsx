@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useMemo } from 'react';
+import React, { useEffect, useRef } from 'react';
 import * as LABL from '@radix-ui/react-label';
 import { clsx } from 'clsx';
 import { input, inputLabel, inputFlex, inputTypeNumber } from './input.css';
@@ -23,10 +23,7 @@ const InputBase: React.FC<InputProps> = ({
   ...rest
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
-  const inputType = useMemo(
-    () => (type === 'password' ? 'password' : 'text'),
-    [type],
-  );
+  const isNumber = type === 'number';
 
   useEffect(() => {
     if (autoFocus) {
@@ -38,8 +35,12 @@ const InputBase: React.FC<InputProps> = ({
     <input
       {...rest}
       ref={inputRef}
-      type={inputType}
-      className={clsx(input({ inputSize, variant }), className)}
+      type={type}
+      className={clsx(
+        input({ inputSize, variant }),
+        isNumber && inputTypeNumber,
+        className,
+      )}
       autoComplete={autoComplete}
       autoCorrect={autoCorrect}
       autoCapitalize={autoCapitalize}
@@ -47,22 +48,10 @@ const InputBase: React.FC<InputProps> = ({
       required={required}
       disabled={disabled}
       placeholder={placeholder}
-      inputMode={inputMode}
+      inputMode={isNumber ? 'numeric' : inputMode}
+      pattern={isNumber ? '[0-9]*' : rest.pattern}
       value={value}
       onChange={onChange}
-    />
-  );
-};
-
-// if type is number
-const NumberInput: React.FC<InputProps> = ({ className, ...rest }) => {
-  return (
-    <input
-      {...rest}
-      className={clsx(inputTypeNumber, className)}
-      type='number'
-      inputMode='numeric'
-      pattern='[0-9]*'
     />
   );
 };
@@ -113,11 +102,8 @@ const InputWrapper: React.FC<FlexProps> = ({
 export const Input: React.FC<InputProps> & {
   Wrapper: typeof InputWrapper;
   Label: typeof InputLabel;
-} = ({ type, ...rest }) => {
-  if (type === 'number') {
-    return <NumberInput {...rest} />;
-  }
-  return <InputBase {...rest} />;
+} = (props) => {
+  return <InputBase {...props} />;
 };
 
 Input.Wrapper = InputWrapper;

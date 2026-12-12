@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx';
 import * as CSS from './button.css';
 import { motion, type MotionProps } from 'framer-motion';
 import type { BaseButtonProps } from './button.types';
@@ -21,6 +22,7 @@ export const Button = ({
   size = 'sm',
   variant = 'carbon',
   font = 'system',
+  className,
   ...rest
 }: ButtonProps) => {
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -52,7 +54,7 @@ export const Button = ({
         onClick={onClick}
         variants={motionVariants}
         whileHover='hover'
-        className={CSS.button({ size, variant, font })}>
+        className={clsx(CSS.button({ size, variant, font }), className)}>
         {children}
       </motion.a>
     );
@@ -67,7 +69,7 @@ export const Button = ({
         type={type}
         variants={motionVariants}
         whileHover='hover'
-        className={CSS.button({ size, variant, font })}
+        className={clsx(CSS.button({ size, variant, font }), className)}
         onClick={handleClick}>
         {children}
       </motion.button>

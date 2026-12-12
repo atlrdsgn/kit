@@ -8,5 +8,5 @@
     "noEmit": true
   },
   "include": ["apps", "pkgs"],
-  "exclude": ["node_modules", "dist", ".next"]
+  "exclude": ["node_modules", "dist", ".next", "**/*.test.ts", "**/*.test.tsx"]
 }

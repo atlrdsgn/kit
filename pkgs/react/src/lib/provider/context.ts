@@ -7,10 +7,7 @@ export type KitContextValue = {
   toggleTheme: (mode: KitMode) => void;
 };
 
-export const KitContext = createContext<KitContextValue>({
-  theme: 'system',
-  toggleTheme: () => {},
-});
+export const KitContext = createContext<KitContextValue | null>(null);
 
 export const useTheme = (): KitContextValue => {
   const context = useContext(KitContext);

@@ -42,12 +42,17 @@ export const DataDisplay = ({
   meta,
   value,
 }: DataDisplayProps) => {
+  const valueId = React.useId();
   return (
     <Stack
       direction='vertical'
       align='flex-start'>
-      <DataLabelComponent htmlFor='label'>{label}</DataLabelComponent>
-      <h3 className={clsx(className, CSS.dataValue)}>{value}</h3>
+      <DataLabelComponent htmlFor={valueId}>{label}</DataLabelComponent>
+      <h3
+        id={valueId}
+        className={clsx(CSS.dataValue, className)}>
+        {value}
+      </h3>
       {meta && <p>{meta}</p>}
     </Stack>
   );

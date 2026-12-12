@@ -1,7 +1,6 @@
 {
   "name": "kit",
   "private": true,
-  "packageManager": "yarn@1.22.22",
   "description": "an ever expanding library of React components by @atlrdsgn",
   "license": "MIT",
   "author": "chvndler",
@@ -19,6 +18,7 @@
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "pretti": "prettier --write \"**/*.{ts,tsx,md}\"",
     "reset": "rm -rf node_modules && rm -rf .yarn/ && rm -rf yarn.lock && yarn cache clean && yarn install",
+    "test": "turbo run test",
     "version-packages": "changeset version"
   },
   "devDependencies": {
@@ -27,6 +27,7 @@
     "eslint-config-atlrdsgn": "*",
     "prettier": "^3.2.5",
     "prettier-plugin-packagejson": "^2.5.0",
-    "turbo": "latest"
-  }
+    "turbo": "2.10.12"
+  },
+  "packageManager": "yarn@1.22.22"
 }

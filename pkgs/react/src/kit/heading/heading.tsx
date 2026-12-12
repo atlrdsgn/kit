@@ -11,6 +11,19 @@ import type {
   HeadingAlignment,
 } from './heading.css';
 
+const HEADING_TAG: Record<
+  HeadingSize,
+  'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+> = {
+  display: 'h1',
+  H1: 'h1',
+  H2: 'h2',
+  H3: 'h3',
+  H4: 'h4',
+  H5: 'h5',
+  H6: 'h6',
+};
+
 interface BASE_HEADING_PROPS {
   className?: string;
 
@@ -38,11 +51,12 @@ export const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(
     // ..
     ref,
   ) => {
+    const Tag = HEADING_TAG[size ?? 'H1'];
     return (
-      <h1
+      <Tag
         {...rest}
         ref={ref}
-        className={clsx(className, CSS.heading({ font, size, weight, align }))}
+        className={clsx(CSS.heading({ font, size, weight, align }), className)}
       />
     );
   },

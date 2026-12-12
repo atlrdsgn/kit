@@ -15,8 +15,10 @@ export type CSSProps = Omit<StyleRule, 'selectors' | '@media' | '@supports'>;
  */
 
 export const colorModeSelectors = {
-  light: `html:not(${themes.light}) &`,
-  dark: `html${themes.dark} &`,
+  // Theme classes are applied on an ancestor (the provider, or `html`).
+  // The leading dot is required: these values are class names, not elements.
+  light: `.${themes.light} &`,
+  dark: `.${themes.dark} &`,
 };
 
 const makeSelector = (

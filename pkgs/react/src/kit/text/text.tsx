@@ -44,8 +44,8 @@ export const Text = React.forwardRef<HTMLParagraphElement, TextProps>(
         {...props}
         ref={forwardedRef}
         className={clsx(
-          className,
           text({ font, size, align, weight, color, casing }),
+          className,
         )}
       />
     );

@@ -29,9 +29,13 @@ const CopyTrigger: React.FC<TriggerProps> = ({
 
   const copyClick = useCallback(async () => {
     try {
-      await copy(copytext);
+      // useCopyToClipboard swallows clipboard failures and returns false.
+      const copied = await copy(copytext);
+      if (!copied) {
+        handleError(new Error('Clipboard is unavailable.'));
+      }
     } catch (err) {
-      handleError(err); // Handle errors using the custom hook
+      handleError(err);
     }
   }, [copytext, copy, handleError]);
 

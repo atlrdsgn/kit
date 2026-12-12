@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx';
 import * as css from './flex.css';
 
 import type {
@@ -31,9 +32,8 @@ export const Flex = React.forwardRef<HTMLDivElement, FlexProps>(
       align = 'center',
       justify = 'center',
       gap = 'sm',
-
+      className,
       ...props
-      //..
     },
     forwardedRef,
   ) => {
@@ -41,11 +41,10 @@ export const Flex = React.forwardRef<HTMLDivElement, FlexProps>(
       <div
         {...props}
         ref={forwardedRef}
-        /**
-         *
-         * @see if this produces what we want.
-         */
-        className={css.flex({ direction, align, justify, gap })}>
+        className={clsx(
+          css.flex({ direction, align, justify, gap }),
+          className,
+        )}>
         {children}
       </div>
     );

@@ -1,10 +1,12 @@
 ### next.config
 
 ```js
-const withNextra = require('nextra')({
+import nextra from 'nextra';
+
+const withNextra = nextra({
   theme: 'nextra-theme-docs',
-  themeConfig: './theme.config.tsx',
+  themeConfig: './src/kit-theme/kit.config.tsx',
 });
 
-module.exports = withNextra();
+export default withNextra();
 ```

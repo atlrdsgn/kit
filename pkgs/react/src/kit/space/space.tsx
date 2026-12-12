@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import clsx from 'clsx';
 import { space as createSpace, type SpaceSizeProps } from './space.css';
 
 interface SpaceProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -14,9 +15,7 @@ export const Space = forwardRef<HTMLDivElement, SpaceProps>(
       <div
         {...props}
         ref={forwardedRef}
-        className={
-          className ? `${className} ${spaceClassName}` : spaceClassName
-        }
+        className={clsx(spaceClassName, className)}
       />
     );
   },

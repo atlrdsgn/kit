@@ -33,6 +33,16 @@ interface LinkElementProps {
 export type PassLinkProps = LinkElementProps &
   LinkVariantProps &
   React.HTMLAttributes<HTMLAnchorElement>;
+
+/** New-tab links need `noopener` so the opened page cannot reach `window.opener`. */
+function linkRel(target: string | undefined, rel?: string) {
+  if (target !== '_blank') return rel;
+  const tokens = new Set((rel ?? '').split(/\s+/).filter(Boolean));
+  tokens.add('noopener');
+  tokens.add('noreferrer');
+  return Array.from(tokens).join(' ');
+}
+
 export const PassLink = forwardRef<HTMLAnchorElement, PassLinkProps>(
   (
     {
@@ -44,17 +54,19 @@ export const PassLink = forwardRef<HTMLAnchorElement, PassLinkProps>(
       size = 'sm',
       font = 'system',
       weight = 'normal',
+      rel,
       ...rest
     },
     forwardedRef,
   ) => {
     return (
       <a
+        {...rest}
         ref={forwardedRef}
         href={href}
         target={target}
-        className={clsx(className, link({ size, variant, font, weight }))}
-        {...rest}>
+        rel={linkRel(target, rel)}
+        className={clsx(link({ size, variant, font, weight }), className)}>
         {children}
       </a>
     );
