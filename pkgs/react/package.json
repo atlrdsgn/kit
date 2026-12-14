@@ -95,7 +95,7 @@
     "typescript": "^5.4.5",
     "vite": "^5.2.10",
     "vite-plugin-banner": "^0.7.1",
-    "vite-plugin-dts": "^3.8.3",
+    "vite-plugin-dts": "^5.1.2",
     "vite-plugin-zip-pack": "^1.2.3",
     "vite-tsconfig-paths": "^4.3.2",
     "vitest": "2.1.9"
